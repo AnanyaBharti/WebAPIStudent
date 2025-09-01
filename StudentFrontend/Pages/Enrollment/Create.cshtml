@@ -1,0 +1,30 @@
+﻿@page
+@model StudentFrontend.Pages.Enrollment.CreateModel
+@{
+    ViewData["Title"] = "Create Enrollment";
+}
+
+<h2>Create Enrollment</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Select Student</label>
+        <select asp-for="Enrollment.StudentId" asp-items="Model.Students" class="form-control">
+            <option value="">-- Select Student --</option>
+        </select>
+        <span asp-validation-for="Enrollment.StudentId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Select Course</label>
+        <select asp-for="Enrollment.CourseId" asp-items="Model.Courses" class="form-control">
+            <option value="">-- Select Course --</option>
+        </select>
+        <span asp-validation-for="Enrollment.CourseId" class="text-danger"></span>
+    </div>
+
+    
+
+    <button type="submit" class="btn btn-primary">Enroll</button>
+    <a asp-page="EnrollmentList" class="btn btn-secondary">Cancel</a>
+</form>

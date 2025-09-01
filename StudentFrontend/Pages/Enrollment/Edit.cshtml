@@ -1,0 +1,29 @@
+﻿@page
+@model StudentFrontend.Pages.Enrollment.EditModel
+@{
+    ViewData["Title"] = "Edit Enrollment";
+}
+<h2>Edit Enrollment</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Enrollment.EnrollmentId" />
+    <div class="mb-3">
+        <label>Select Student</label>
+        <select asp-for="Enrollment.StudentId" asp-items="Model.Students" class="form-control">
+            <option value="">-- Select Student --</option>
+        </select>
+        <span asp-validation-for="Enrollment.StudentId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Select Course</label>
+        <select asp-for="Enrollment.CourseId" asp-items="Model.Courses" class="form-control">
+            <option value="">-- Select Course --</option>
+        </select>
+        <span asp-validation-for="Enrollment.CourseId" class="text-danger"></span>
+    </div>
+
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-page="EnrollmentList" class="btn btn-secondary">Cancel</a>
+</form>
